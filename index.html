@@ -270,9 +270,35 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
 .foot-col a,.foot-col p{display:block;font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:6px}
 .foot-bottom{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.4)}
 
-/* lightbox */
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:200;padding:30px;cursor:zoom-out}
-#lightbox img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+/* lightbox com navegacao */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:250;padding:24px 64px;gap:14px}
+#lightbox img{max-width:100%;max-height:80vh;border-radius:8px;box-shadow:0 12px 44px rgba(0,0,0,.75);object-fit:contain}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(20,20,20,.85);border:1.5px solid rgba(212,175,55,.65);color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:260}
+.lb-btn:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+#lb-prev{left:14px}
+#lb-next{right:14px}
+#lb-close{position:fixed;top:16px;right:18px;width:42px;height:42px;border-radius:50%;background:rgba(20,20,20,.85);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:260}
+#lb-close:hover{border-color:var(--gold);color:var(--gold)}
+.lb-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;max-width:780px;text-align:center}
+#lb-caption{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.6px;color:#fff}
+#lb-counter{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1.2px;color:var(--gold);background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);padding:3px 10px;border-radius:14px}
+.comm-subhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:26px 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(212,175,55,.22)}
+.comm-subhead h4{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
+.comm-subhead span{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:1px;color:rgba(255,255,255,.65);background:rgba(255,255,255,.06);padding:4px 12px;border-radius:14px}
+.album-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;padding:14px 18px;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.25);border-radius:12px}
+.album-status{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.8px;color:rgba(255,255,255,.8)}
+.album-status b{color:var(--gold)}
+.album-btns{display:flex;gap:10px;flex-wrap:wrap}
+.album-btn{font-family:'Oswald',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:9px 18px;border-radius:24px;cursor:pointer;transition:.2s;border:1.5px solid var(--gold);background:var(--gold);color:#111}
+.album-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,175,55,.4)}
+.album-btn.ghost{background:transparent;color:var(--gold)}
+.album-btn.ghost:hover{background:rgba(212,175,55,.15);color:#fff}
+.lb-download{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#111;font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:6px 14px;border-radius:18px;text-decoration:none;transition:.2s}
+.lb-download:hover{background:#fff;color:#111}
+.criancas-video-wrap{margin:18px 0 24px;background:rgba(0,0,0,.45);border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.criancas-video-wrap video{width:100%;max-width:560px;max-height:420px;border-radius:10px;background:#000}
+.criancas-video-wrap .vid-cap{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:1px;color:var(--gold);text-transform:uppercase}
+@media(max-width:640px){#lightbox{padding:18px 14px}.lb-btn{width:38px;height:38px;font-size:22px}.album-bar{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -680,10 +706,11 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
     <div class="ypanel" id="panel-26">
       <div class="ypanel-head">
         <div class="yyear">2026</div>
-        <div class="ytheme">Sexta-Feira 13 <span class="ybadge">🎭 Carnaval Atual</span></div>
-        <div class="ycaption">Mistério e impacto estético cinematográfico: o carnaval mais atual da nossa história.</div>
+        <div class="ytheme">Sexta-Feira 13 · Nossa Saída 2026 <span class="ybadge">🎭 Carnaval Atual · 395 Fotos Oficiais</span></div>
+        <div class="ycaption">Álbum completo da cobertura fotográfica oficial da nossa saída histórica de 13/02/2026: todas as 395 fotos para a comunidade, componentes, Damas da NG e NG Kids reviverem e baixarem suas lembranças.</div>
       </div>
-      <div class="ygrid"><img src="assets/img/26/1.jpg" loading="lazy" onclick="openLightbox(this.src)"/><img src="assets/img/26/2.jpg" loading="lazy" onclick="openLightbox(this.src)"/><img src="assets/img/26/3.jpg" loading="lazy" onclick="openLightbox(this.src)"/><img src="assets/img/26/4.jpg" loading="lazy" onclick="openLightbox(this.src)"/><img src="assets/img/26/5.jpg" loading="lazy" onclick="openLightbox(this.src)"/><img src="assets/img/26/6.jpg" loading="lazy" onclick="openLightbox(this.src)"/><img src="assets/img/26/7.jpg" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="ygrid" id="grid-carnaval-26"></div>
+      <div class="album-bar" id="bar-carnaval-26"></div>
     </div>
   </div>
 </section>
@@ -895,33 +922,49 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
         </div>
       </div>
 
-      <div class="comm-photo-grid">
-        <div class="comm-photo-card" onclick="openLightbox('assets/criancas/criancas-2026-flyer.jpg')">
-          <img src="assets/criancas/criancas-2026-flyer.jpg" alt="Flyer Oficial Dia das Crianças 2026"/>
+      <div class="criancas-video-wrap">
+        <span class="vid-cap">🎬 Vídeo Oficial · Festa do Dia das Crianças 2026</span>
+        <video src="assets/criancas/2026/video-dia-das-criancas-2026.mp4" controls playsinline preload="metadata"></video>
+      </div>
+
+      <div class="comm-subhead" style="margin-top:10px">
+        <h4>📸 Edição 2026 · Álbum Completo do Fotógrafo (12/10/2026)</h4>
+        <span>333 fotos completas · clique para ampliar ou baixar</span>
+      </div>
+      <div class="ygrid" id="grid-criancas-26"></div>
+      <div class="album-bar" id="bar-criancas-26"></div>
+
+      <div class="comm-subhead">
+        <h4>🗂️ Cartaz Oficial 2026 &amp; Memórias de Edições Anteriores (2023–2025)</h4>
+        <span>Acervo Histórico</span>
+      </div>
+      <div class="comm-photo-grid" data-gallery="criancas-arquivo">
+        <div class="comm-photo-card" onclick="openLightboxCard(this)">
+          <img src="assets/criancas/criancas-2026-flyer.jpg" loading="lazy" alt="Flyer Oficial Dia das Crianças 2026"/>
           <div class="comm-overlay"><span class="comm-caption">🎪 Edição 2026 · Cartaz Oficial e Empresas Parceiras</span></div>
         </div>
-        <div class="comm-photo-card" onclick="openLightbox('assets/criancas/criancas-2025-1.jpg')">
-          <img src="assets/criancas/criancas-2025-1.jpg" alt="Festa das Crianças 2025"/>
-          <div class="comm-overlay"><span class="comm-caption">🎈 Distribuição de Brinquedos e Guloseimas</span></div>
+        <div class="comm-photo-card" onclick="openLightboxCard(this)">
+          <img src="assets/criancas/criancas-2025-1.jpg" loading="lazy" alt="Festa das Crianças 2025"/>
+          <div class="comm-overlay"><span class="comm-caption">🎈 Edição 2025 · Distribuição de Brinquedos e Guloseimas</span></div>
         </div>
-        <div class="comm-photo-card" onclick="openLightbox('assets/criancas/criancas-2025-2.jpg')">
-          <img src="assets/criancas/criancas-2025-2.jpg" alt="Crianças se divertindo na festa"/>
-          <div class="comm-overlay"><span class="comm-caption">👧 Alegria e Convivência das Famílias</span></div>
+        <div class="comm-photo-card" onclick="openLightboxCard(this)">
+          <img src="assets/criancas/criancas-2025-2.jpg" loading="lazy" alt="Crianças se divertindo na festa 2025"/>
+          <div class="comm-overlay"><span class="comm-caption">👧 Edição 2025 · Alegria e Convivência das Famílias</span></div>
         </div>
-        <div class="comm-photo-card" onclick="openLightbox('assets/criancas/criancas-2025-3.jpg')">
-          <img src="assets/criancas/criancas-2025-3.jpg" alt="Brinquedos Infláveis e Recreação"/>
-          <div class="comm-overlay"><span class="comm-caption">🏰 Estações de Jogos e Infláveis</span></div>
+        <div class="comm-photo-card" onclick="openLightboxCard(this)">
+          <img src="assets/criancas/criancas-2025-3.jpg" loading="lazy" alt="Brinquedos Infláveis e Recreação 2025"/>
+          <div class="comm-overlay"><span class="comm-caption">🏰 Edição 2025 · Estações de Jogos e Infláveis</span></div>
         </div>
-        <div class="comm-photo-card" onclick="openLightbox('assets/criancas/criancas-2023-1.jpg')">
-          <img src="assets/criancas/criancas-2023-1.jpg" alt="Edição 2023 da Festa"/>
-          <div class="comm-overlay"><span class="comm-caption">🎁 Voluntários e Entrega dos Presentes</span></div>
+        <div class="comm-photo-card" onclick="openLightboxCard(this)">
+          <img src="assets/criancas/criancas-2023-1.jpg" loading="lazy" alt="Edição 2023 da Festa"/>
+          <div class="comm-overlay"><span class="comm-caption">🎁 Edição 2023 · Voluntários e Entrega dos Presentes</span></div>
         </div>
-        <div class="comm-photo-card" onclick="openLightbox('assets/criancas/criancas-2023-2.jpg')">
-          <img src="assets/criancas/criancas-2023-2.jpg" alt="Equipe Nova Geração reunida"/>
-          <div class="comm-overlay"><span class="comm-caption">❤️ Família Nova Geração Mobilizada</span></div>
+        <div class="comm-photo-card" onclick="openLightboxCard(this)">
+          <img src="assets/criancas/criancas-2023-2.jpg" loading="lazy" alt="Equipe Nova Geração reunida 2023"/>
+          <div class="comm-overlay"><span class="comm-caption">❤️ Edição 2023 · Família Nova Geração Mobilizada</span></div>
         </div>
       </div>
-      <p style="font-size:12px;color:rgba(255,255,255,.5);margin-top:12px;text-align:right">💡 Clique em qualquer foto para ampliar</p>
+      <p style="font-size:12px;color:rgba(255,255,255,.5);margin-top:12px;text-align:right">💡 Clique em qualquer foto para ampliar e navegar com as setas ‹ ›</p>
     </div>
   </div>
 </section>
@@ -1215,7 +1258,17 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
   </div>
 </footer>
 
-<div id="lightbox" onclick="this.style.display='none'"><img id="lightbox-img" src=""/></div>
+<div id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button id="lb-close" onclick="closeLightbox()" aria-label="Fechar">×</button>
+  <button id="lb-prev" class="lb-btn" onclick="stepLightbox(-1)" aria-label="Foto anterior">‹</button>
+  <img id="lightbox-img" src="" alt=""/>
+  <button id="lb-next" class="lb-btn" onclick="stepLightbox(1)" aria-label="Próxima foto">›</button>
+  <div class="lb-meta">
+    <span id="lb-counter"></span>
+    <span id="lb-caption"></span>
+    <a id="lb-download" class="lb-download" href="" download>⬇️ Baixar Foto</a>
+  </div>
+</div>
 
 <!-- MODAL DE LEITURA DA MATÉRIA DO ACG NEWS -->
 <div id="acg-modal" class="article-modal" onclick="if(event.target===this)closeAcgModal()">
@@ -1316,10 +1369,163 @@ function buildSelect(){
     sel.appendChild(opt);
   });
 }
-function openLightbox(src){
-  document.getElementById('lightbox-img').src = src;
+var lbList = [], lbIdx = 0, lbTouchX = 0;
+function renderLightbox(){
+  var item = lbList[lbIdx];
+  if(!item) return;
+  document.getElementById('lightbox-img').src = item.src;
+  document.getElementById('lightbox-img').alt = item.cap || '';
+  document.getElementById('lb-caption').textContent = item.cap || '';
+  var dl = document.getElementById('lb-download');
+  if(dl){ dl.href = item.src; dl.setAttribute('download', item.dl || 'turma-nova-geracao-2026.jpg'); }
+  var cnt = document.getElementById('lb-counter');
+  var showNav = lbList.length > 1;
+  document.getElementById('lb-prev').style.display = showNav ? 'flex' : 'none';
+  document.getElementById('lb-next').style.display = showNav ? 'flex' : 'none';
+  cnt.style.display = showNav ? 'inline-block' : 'none';
+  if(showNav){
+    cnt.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+    var nextItem = lbList[(lbIdx + 1) % lbList.length];
+    if(nextItem){ var pre = new Image(); pre.src = nextItem.src; }
+  }
   document.getElementById('lightbox').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
 }
+function openLightbox(src, cap){
+  lbList = [{src: src, cap: cap || ''}];
+  lbIdx = 0;
+  renderLightbox();
+}
+function openLightboxEl(imgEl){
+  var grid = imgEl.closest('.ygrid');
+  var imgs = grid ? Array.from(grid.querySelectorAll('img')) : [imgEl];
+  lbList = imgs.map(function(i){ return {src: i.getAttribute('data-full') || i.getAttribute('src'), cap: i.getAttribute('alt') || ''}; });
+  lbIdx = Math.max(0, imgs.indexOf(imgEl));
+  renderLightbox();
+}
+function openLightboxCard(cardEl){
+  var grid = cardEl.closest('.comm-photo-grid');
+  var cards = grid ? Array.from(grid.querySelectorAll('.comm-photo-card')) : [cardEl];
+  lbList = cards.map(function(c){
+    var im = c.querySelector('img');
+    var cp = c.querySelector('.comm-caption');
+    return {src: im ? (im.getAttribute('data-full') || im.getAttribute('src')) : '', cap: cp ? cp.textContent.trim() : (im ? im.getAttribute('alt') : '')};
+  });
+  lbIdx = Math.max(0, cards.indexOf(cardEl));
+  renderLightbox();
+}
+function stepLightbox(dir){
+  if(lbList.length <= 1) return;
+  lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
+  renderLightbox();
+}
+function closeLightbox(){
+  document.getElementById('lightbox').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+document.addEventListener('keydown', function(e){
+  var lb = document.getElementById('lightbox');
+  if(!lb || lb.style.display !== 'flex') return;
+  if(e.key === 'Escape') closeLightbox();
+  else if(e.key === 'ArrowRight') stepLightbox(1);
+  else if(e.key === 'ArrowLeft') stepLightbox(-1);
+});
+(function initLightboxSwipe(){
+  var lb = document.getElementById('lightbox');
+  if(!lb) return;
+  lb.addEventListener('touchstart', function(e){ if(e.touches.length===1) lbTouchX = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(e.changedTouches.length!==1) return;
+    var dx = e.changedTouches[0].clientX - lbTouchX;
+    if(Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+  }, {passive:true});
+})();
+
+/* Álbuns completos 2026 com miniaturas rápidas + HD no lightbox + botão baixar */
+function pad3(n){ return (n < 10 ? '00' : (n < 100 ? '0' : '')) + n; }
+var ALBUMS = {
+  carnaval26: {
+    gridId: 'grid-carnaval-26',
+    barId: 'bar-carnaval-26',
+    total: 395,
+    shown: 0,
+    thumbBase: 'assets/img/26/thumbs/',
+    fullBase: 'assets/img/26/full/',
+    title: 'Saída Carnaval 2026 · Sexta-Feira 13',
+    dlPrefix: 'NovaGeracao-Carnaval2026-'
+  },
+  criancas26: {
+    gridId: 'grid-criancas-26',
+    barId: 'bar-criancas-26',
+    total: 333,
+    shown: 0,
+    thumbBase: 'assets/criancas/2026/thumbs/',
+    fullBase: 'assets/criancas/2026/full/',
+    title: 'Dia das Crianças 2026 · Praça Jamil Machado',
+    dlPrefix: 'NovaGeracao-DiaDasCriancas2026-'
+  }
+};
+function openAlbumLightbox(key, index){
+  var a = ALBUMS[key];
+  if(!a) return;
+  lbList = [];
+  for(var i = 1; i <= a.total; i++){
+    var f = pad3(i) + '.jpg';
+    lbList.push({src: a.fullBase + f, cap: a.title + ' · Foto ' + i + ' de ' + a.total, dl: a.dlPrefix + f});
+  }
+  lbIdx = index;
+  renderLightbox();
+}
+function renderAlbumMore(key, batch){
+  var a = ALBUMS[key];
+  var grid = document.getElementById(a.gridId);
+  var bar = document.getElementById(a.barId);
+  if(!grid || !bar) return;
+  var start = a.shown + 1;
+  var end = Math.min(a.total, a.shown + batch);
+  var frag = document.createDocumentFragment();
+  for(var i = start; i <= end; i++){
+    (function(idx){
+      var f = pad3(idx) + '.jpg';
+      var img = document.createElement('img');
+      img.src = a.thumbBase + f;
+      img.alt = a.title + ' · Foto ' + idx;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.onclick = function(){ openAlbumLightbox(key, idx - 1); };
+      frag.appendChild(img);
+    })(i);
+  }
+  grid.appendChild(frag);
+  a.shown = end;
+  updateAlbumBar(key);
+}
+function resetAlbum(key){
+  var a = ALBUMS[key];
+  var grid = document.getElementById(a.gridId);
+  if(grid) grid.innerHTML = '';
+  a.shown = 0;
+  renderAlbumMore(key, 24);
+  if(grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function updateAlbumBar(key){
+  var a = ALBUMS[key];
+  var bar = document.getElementById(a.barId);
+  if(!bar) return;
+  var rem = a.total - a.shown;
+  var html = '<div class="album-status">Mostrando <b>' + a.shown + '</b> de <b>' + a.total + '</b> fotos oficiais</div><div class="album-btns">';
+  if(rem > 0){
+    var step = Math.min(48, rem);
+    html += '<button class="album-btn" onclick="renderAlbumMore(\'' + key + '\',' + step + ')">📸 Carregar +' + step + ' fotos</button>';
+    html += '<button class="album-btn ghost" onclick="renderAlbumMore(\'' + key + '\',' + rem + ')">📂 Ver todas (' + a.total + ')</button>';
+  } else {
+    html += '<button class="album-btn ghost" onclick="resetAlbum(\'' + key + '\')">↑ Recolher galeria</button>';
+  }
+  html += '</div>';
+  bar.innerHTML = html;
+}
+renderAlbumMore('carnaval26', 24);
+renderAlbumMore('criancas26', 24);
 (function initVisitorCounter(){
   var baseVisits = 1480;
   var stored = localStorage.getItem('ng_visit_count');
