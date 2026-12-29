@@ -298,7 +298,21 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
 .criancas-video-wrap{margin:18px 0 24px;background:rgba(0,0,0,.45);border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .criancas-video-wrap video{width:100%;max-width:560px;max-height:420px;border-radius:10px;background:#000}
 .criancas-video-wrap .vid-cap{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:1px;color:var(--gold);text-transform:uppercase}
-@media(max-width:640px){#lightbox{padding:18px 14px}.lb-btn{width:38px;height:38px;font-size:22px}.album-bar{justify-content:center;text-align:center}}
+.growth-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0 8px}
+.g-step{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.22);border-radius:10px;padding:12px 8px;text-align:center}
+.g-step.peak{background:linear-gradient(145deg,rgba(196,18,48,.28),rgba(212,175,55,.16));border-color:var(--gold);box-shadow:0 0 18px rgba(212,175,55,.2)}
+.g-step b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);line-height:1.1}
+.g-step.peak b{color:#fff;font-size:24px}
+.g-step span{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.7);margin-top:4px}
+.growth-note{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:20px;text-align:center}
+.clipping-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.clip-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--gold);border-radius:10px;padding:18px 16px;transition:.2s;text-decoration:none;color:inherit}
+.clip-card:hover{border-color:var(--gold);background:rgba(212,175,55,.07);transform:translateY(-3px)}
+.clip-meta{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold)}
+.clip-card h4{font-family:'Oswald',sans-serif;font-size:15px;color:#fff;line-height:1.35}
+.clip-card p{font-size:12.5px;color:rgba(255,255,255,.68);line-height:1.5}
+.clip-link{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+@media(max-width:640px){#lightbox{padding:18px 14px}.lb-btn{width:38px;height:38px;font-size:22px}.album-bar{justify-content:center;text-align:center}.growth-strip{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -368,9 +382,11 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
     <p class="lead">A Turma Nova Geração é um grupo tradicional de bate-bolas (Clóvis) da Zona Oeste do Rio de Janeiro, com 26 anos de atuação contínua no carnaval e na cultura popular. Mais do que uma manifestação carnavalesca, a turma representa resistência cultural, identidade suburbana e compromisso social.</p>
     <p class="lead">A turma é formada por diferentes gerações de uma mesma família e da comunidade, reunindo netos, filhos e afilhados em prol da manutenção dessa tradição viva no subúrbio carioca — reconhecida pelo Governo do Estado do Rio de Janeiro e pela Prefeitura do Rio como produtora cultural.</p>
     <div class="founders">
-      <a class="fcard" href="pessoas/ygor.html"><h3>Ygor Gabriel</h3><div class="role">Co-Responsável</div><p>Condução institucional e articulação comunitária. Integra a produção da Festa de São Jorge, do Dia das Crianças e das ações sociais da turma.</p><span class="more">Ver perfil completo →</span></a>
-      <a class="fcard" href="pessoas/piticalyn.html"><h3>Luiz Piticalyn</h3><div class="role">Co-Responsável · Produtor Cultural</div><p>Organização artística, comunicação e projetos. Mantém viva a tradição dos bate-bolas na Zona Oeste.</p><span class="more">Ver perfil completo →</span></a>
-      <a class="fcard" href="pessoas/rodrigo.html"><h3>Rodrigo</h3><div class="role">Co-Responsável</div><p>Planejamento operacional, estrutura de desfiles e logística das ações da turma.</p><span class="more">Ver perfil completo →</span></a>
+      <a class="fcard" href="pessoas/piticalyn.html"><h3>Luiz Piticalyn</h3><div class="role">Presidente · Produtor Cultural · ICC Cadeira 21</div><p>Folião de bate-bola há mais de 20 anos e presidente eleito desde 2023. Coordenação geral, documentação, ofícios, diálogo com órgãos públicos e membro efetivo do Instituto Campograndense de Cultura.</p><span class="more">Ver portfólio completo →</span></a>
+      <a class="fcard" href="pessoas/ygor.html"><h3>Ygor Gabriel</h3><div class="role">Responsável Legal · Produtor Cultural</div><p>Responsável legal pela organização cultural comunitária, condução institucional e articulação da Festa de São Jorge, do Dia das Crianças e das ações sociais da turma.</p><span class="more">Ver perfil completo →</span></a>
+      <a class="fcard" href="pessoas/rodrigo.html"><h3>Rodrigo Oliveira</h3><div class="role">Diretor de Artes Visuais · Produtor Cultural</div><p>Há 20 anos na cultura popular. Criação visual, identidade estética, estrutura de desfiles e proponente da Oficina de Máscaras (Edital Janelão SMC-Rio).</p><span class="more">Ver perfil completo →</span></a>
+      <div class="fcard" style="cursor:default"><h3>Elaine Xavier de Souza</h3><div class="role">Diretora Administrativa &amp; Maquiagem Artística</div><p>Atua há 5 anos na área cultural com maquiagem artística em eventos populares, apoio administrativo, organização documental e comunicação interna da turma e das Damas da NG.</p></div>
+      <div class="fcard" style="cursor:default"><h3>Daviane de Sá Rangel Ribeiro</h3><div class="role">Diretora Artística</div><p>Atuação voltada à cultura das bateboletes e à orientação criativa, acompanhamento das atividades culturais e fortalecimento das expressões artísticas populares do grupo.</p></div>
     </div>
     <a class="rosa-box" href="pessoas/dna-rosa.html">
       <h3>🌹 DNA Rosa — A Matriarca</h3>
@@ -722,10 +738,12 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
     <div class="ach-grid">
       <div class="ach-card"><div class="icon">🥇</div><h3>1º Lugar — Concurso Riotur 2016</h3><p>Campeã do Concurso Oficial de Bate-Bolas da Riotur com o tema Racionais.</p></div>
       <div class="ach-card"><div class="icon">🥈</div><h3>2º Lugar — Concurso Riotur 2017</h3><p>Vice-campeã com o tema Egito Faraônico, luxo e detalhes hieroglíficos.</p></div>
-      <div class="ach-card"><div class="icon">🏛️</div><h3>SMC-Rio · Edital Janelão 2023</h3><p>Projeto contemplado para formação artística de crianças e confecção de máscaras de bate-bola.</p></div>
+      <div class="ach-card"><div class="icon">🏆</div><h3>4ª FLIRP · Troféu "Amor à Arte" (2026)</h3><p>Homenageada em 22/08/2026 pelo Coletivo Cultural Rio da Prata por seu relevante trabalho pelo fortalecimento da cultura no Rio de Janeiro.</p></div>
+      <div class="ach-card"><div class="icon">🏛️</div><h3>ICC · Cadeira 21 &amp; Cadastro de Bate-Bolas</h3><p>Posse de Luiz Piticalyn como membro efetivo do Instituto Campograndense de Cultura (25/07/2026) e participação no cadastro das turmas no Aniversário de Campo Grande (06/12/2025).</p></div>
+      <div class="ach-card"><div class="icon">📜</div><h3>Reconhecimento Cultural · Rede Cultura Viva</h3><p>Cartas oficiais de apoio assinadas via gov.br (Jesus Alegria que Contagia, Turma Urubu Rei e Associação Casa do Pai) e protocolo para certificação como Ponto de Cultura (out/2026).</p></div>
+      <div class="ach-card"><div class="icon">🎭</div><h3>SMC-Rio · Edital Janelão (21/11/2023)</h3><p>Oficina de Máscaras realizada na Areninha Carioca Hermeto Pascoal (Bangu), proposta por Rodrigo Oliveira dos Santos, atendendo crianças e adultos.</p></div>
       <div class="ach-card"><div class="icon">🏛️</div><h3>SECEC-RJ · Turmas de Bate-Bolas RJ 2</h3><p>Grupo contemplado pela Secretaria de Estado de Cultura e Economia Criativa (Carnaval 2025).</p></div>
       <div class="ach-card"><div class="icon">⭐</div><h3>Prêmio ID_BR · Igualdade Racial</h3><p>O ator Preto Viana levou a fantasia oficial da Nova Geração ao maior prêmio de igualdade racial da América Latina.</p></div>
-      <div class="ach-card"><div class="icon">🏙️</div><h3>Convidados · Aniversário de Campo Grande 2025</h3><p>Participação oficial na celebração do aniversário do bairro, representando os bate-bolas.</p></div>
     </div>
   </div>
 </section>
@@ -907,11 +925,21 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
     <p class="lead">Muito além do carnaval, a Turma Nova Geração mantém um compromisso sagrado com o território e com o futuro: transformar o Dia das Crianças em um dia inesquecível de dignidade, brincadeiras e alegria gratuita para centenas de famílias de Campo Grande.</p>
 
     <div class="social-strip">
-      <div class="sstat"><b>+320</b><span>Crianças Atendidas / Ano</span></div>
-      <div class="sstat"><b>Desde 2021</b><span>Tradição Ininterrupta</span></div>
+      <div class="sstat"><b>+500</b><span>Crianças Atendidas em 2026</span></div>
+      <div class="sstat"><b>6 Edições</b><span>Ininterruptas desde 2021</span></div>
       <div class="sstat"><b>100% Gratuito</b><span>Brinquedos, Doces e Lanches</span></div>
-      <div class="sstat"><b>Praça Jamil Machado</b><span>Polo de Convivência Popular</span></div>
+      <div class="sstat"><b>Rua Argoim</b><span>Praça Jamil Machado · CG</span></div>
     </div>
+
+    <div class="growth-strip" aria-label="Evolução de crianças atendidas por edição">
+      <div class="g-step"><b>80</b><span>2021 · 1ª Ed.</span></div>
+      <div class="g-step"><b>120</b><span>2022 · 2ª Ed.</span></div>
+      <div class="g-step"><b>200</b><span>2023 · 3ª Ed.</span></div>
+      <div class="g-step"><b>280</b><span>2024 · 4ª Ed.</span></div>
+      <div class="g-step"><b>325</b><span>2025 · 5ª Ed.</span></div>
+      <div class="g-step peak"><b>+500</b><span>2026 · 6ª Ed.</span></div>
+    </div>
+    <p class="growth-note">Crianças atendidas por edição na praça da Rua Argoim (2021–2024: números aproximados; 2025 e 2026: contagem oficial por pulseiras numeradas). Apoio institucional confirmado pela CEDAE (Programa Aguadeiros · Ofício nº 012/2026).</p>
 
     <div class="event-showcase">
       <div class="event-header">
@@ -1045,7 +1073,7 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
           <img class="depo-avatar" src="assets/logo.png" alt="Ygor Gabriel"/>
           <div class="depo-author-info">
             <b>Ygor Gabriel</b>
-            <span>Co-Responsável · Articulação Comunitária</span>
+            <span>Responsável Legal · Produtor Cultural</span>
           </div>
         </div>
       </div>
@@ -1060,7 +1088,7 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
           <img class="depo-avatar" src="assets/pessoas/piticalyn.jpg" alt="Luiz Piticalyn"/>
           <div class="depo-author-info">
             <b>Luiz Piticalyn</b>
-            <span>Co-Responsável · Produtor Cultural</span>
+            <span>Presidente · Produtor Cultural · ICC Cadeira 21</span>
           </div>
         </div>
       </div>
@@ -1104,8 +1132,8 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
         <div class="depo-author">
           <img class="depo-avatar" src="assets/logo.png" alt="Rodrigo"/>
           <div class="depo-author-info">
-            <b>Rodrigo</b>
-            <span>Co-Responsável · Operacional &amp; Desfiles</span>
+            <b>Rodrigo Oliveira</b>
+            <span>Diretor de Artes Visuais · Produtor Cultural</span>
           </div>
         </div>
       </div>
@@ -1207,22 +1235,70 @@ footer{background:#000;padding:50px 0 30px;border-top:1px solid rgba(212,175,55,
       <!-- Card 3: Jornal Bate Bola -->
       <div class="video-player-card" style="justify-content:space-between">
         <div class="v-header">
-          <span class="v-tag">🎭 Imprensa Especializada</span>
+          <span class="v-tag">🎭 Imprensa Especializada · 03/03/2026</span>
           <h3>Destaque de Capa no Jornal Bate Bola</h3>
-          <p>Cobertura editorial dedicada no principal veículo de comunicação voltado exclusivamente à tradição dos bate-bolas no Estado do Rio de Janeiro.</p>
+          <p>Em 3 de março de 2026, o principal veículo voltado à cultura dos bate-bolas dedicou uma página especial à fantasia <strong>Sexta-Feira 13</strong> da Turma Nova Geração.</p>
         </div>
         <div style="background:rgba(255,255,255,.03);border:1.5px dashed rgba(212,175,55,.3);border-radius:14px;padding:26px 20px;text-align:center;margin:auto 0">
           <div style="font-size:38px;margin-bottom:10px">🗞️</div>
-          <b style="color:#fff;font-family:'Playfair Display',serif;font-size:18px;display:block;margin-bottom:8px">Edição Especial de Carnaval</b>
-          <p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:18px">Reconhecimento do padrão artístico das fantasias, organização comunitária e valorização da cultura de Clóvis pela imprensa carnavalesca especializada.</p>
+          <b style="color:#fff;font-family:'Playfair Display',serif;font-size:18px;display:block;margin-bottom:8px">Edição Especial · Carnaval 2026</b>
+          <p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:18px">Reconhecimento do padrão artístico da fantasia Sexta-Feira 13, da organização comunitária e da valorização da cultura de Clóvis pela imprensa especializada.</p>
           <a class="btn partner" href="https://www.instagram.com/p/DVb0aPxCZjX/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:12px 22px;font-size:13px">
             🔍 Ver Publicação Completa ↗
           </a>
         </div>
         <div style="font-size:12px;color:rgba(255,255,255,.5);text-align:center">
-          Jornal Bate Bola · Registro Histórico Oficial
+          Jornal Bate Bola · Publicação Conjunta @novageracao_cg
         </div>
       </div>
+    </div>
+
+    <!-- 3. CLIPPING DE MATÉRIAS E REGISTROS OFICIAIS (2025–2026) -->
+    <div class="comm-subhead" style="margin-top:34px">
+      <h4>📰 Mais Matérias &amp; Registros Oficiais (2025–2026)</h4>
+      <span>Imprensa &amp; Instituições</span>
+    </div>
+    <div class="clipping-grid">
+      <a class="clip-card" href="https://czorj.blogspot.com/2026/09/nova-geracao-campo-grande-realizara-uma.html" target="_blank" rel="noopener">
+        <div>
+          <div class="clip-meta">Blog Conexão Zona Oeste · 25/09/2026</div>
+          <h4>6ª Festa do Dia das Crianças na Praça da Rua Argoim</h4>
+          <p>Matéria de divulgação oficial da edição 2026, que bateu recorde com mais de 500 crianças atendidas gratuitamente.</p>
+        </div>
+        <span class="clip-link">Ler Matéria ↗</span>
+      </a>
+      <a class="clip-card" href="https://czorj.blogspot.com/2026/09/4-flirp-celebra-literatura-arte-e.html" target="_blank" rel="noopener">
+        <div>
+          <div class="clip-meta">Blog Conexão Zona Oeste · 03/09/2026</div>
+          <h4>4ª FLIRP · Homenagem &amp; Troféu "Amor à Arte"</h4>
+          <p>Cobertura da Festa Literária do Rio da Prata onde a Turma Nova Geração recebeu certificado e troféu pelo fortalecimento da cultura no RJ.</p>
+        </div>
+        <span class="clip-link">Ler Matéria ↗</span>
+      </a>
+      <a class="clip-card" href="https://czorj.blogspot.com/2026/08/instituto-campograndense-de-cultura.html" target="_blank" rel="noopener">
+        <div>
+          <div class="clip-meta">Blog Conexão Zona Oeste · 11/08/2026</div>
+          <h4>Posse de Piticalyn como Membro Efetivo do ICC</h4>
+          <p>Registro jornalístico da cerimônia de posse da nova administração e dos novos membros efetivos do Instituto Campograndense de Cultura (Cadeira 21).</p>
+        </div>
+        <span class="clip-link">Ler Matéria ↗</span>
+      </a>
+      <a class="clip-card" href="https://www.instagram.com/p/DbEU3WqqY55/" target="_blank" rel="noopener">
+        <div>
+          <div class="clip-meta">Instagram Oficial @icc.rio · 25/07/2026</div>
+          <h4>Convite Oficial · Posse no ICC (Cadeira 21)</h4>
+          <p>Publicação oficial do Instituto Campograndense de Cultura anunciando a posse de Luiz Piticalyn Barbosa de Souza como membro efetivo.</p>
+        </div>
+        <span class="clip-link">Ver Publicação ↗</span>
+      </a>
+      <a class="clip-card" href="https://www.instagram.com/p/DSA301-j7mq/" target="_blank" rel="noopener">
+        <div>
+          <div class="clip-meta">@semanadecampogranderjoficial · 06/12/2025</div>
+          <h4>Aniversário de 422 Anos de Campo Grande &amp; Cadastro dos Bate-Bolas</h4>
+          <p>Participação oficial junto ao ICC e à Subprefeitura da Zona Oeste II apresentando o cadastro das turmas de bate-bola na Praça da Regional.</p>
+        </div>
+        <span class="clip-link">Ver Fotos ↗</span>
+      </a>
     </div>
   </div>
 </section>
